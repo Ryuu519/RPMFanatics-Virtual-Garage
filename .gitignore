@@ -1,0 +1,4 @@
+.idea/
+garage.db
+.env
+*.exe
