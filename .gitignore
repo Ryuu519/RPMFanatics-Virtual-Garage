@@ -2,3 +2,4 @@
 garage.db
 .env
 *.exe
+requests.http
