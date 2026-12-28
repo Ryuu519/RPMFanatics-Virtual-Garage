@@ -24,6 +24,11 @@ type registerRequest struct {
 	Password string `json:"password" binding:"required,min=8,max=72"`
 }
 
+type loginRequest struct {
+	Email    string `json:"email" binding:"required"`
+	Password string `json:"password" binding:"required"`
+}
+
 func (h *AuthHandler) Register(c *gin.Context) {
 	var req registerRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -42,4 +47,24 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	}
 
 	response.Success(c, http.StatusCreated, user)
+}
+
+func (h *AuthHandler) Login(c *gin.Context) {
+	var req loginRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.Error(c, http.StatusBadRequest, "invalid input: "+err.Error())
+		return
+	}
+
+	user, err := h.auth.Login(req.Email, req.Password)
+	if err != nil {
+		if errors.Is(err, services.ErrInvalidCredentials) {
+			response.Error(c, http.StatusUnauthorized, err.Error())
+			return
+		}
+		response.Error(c, http.StatusInternalServerError, "could not authenticate user")
+		return
+	}
+
+	response.Success(c, http.StatusOK, user)
 }

@@ -29,6 +29,7 @@ func main() {
 
 	api := r.Group("/api")
 	api.POST("/auth/register", authHandler.Register)
+	api.POST("/auth/login", authHandler.Login)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)
