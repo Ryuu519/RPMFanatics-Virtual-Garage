@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 
+	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/token"
 	"github.com/gin-gonic/gin"
 
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/response"
@@ -11,11 +12,12 @@ import (
 )
 
 type AuthHandler struct {
-	auth *services.AuthService
+	auth   *services.AuthService
+	tokens *token.Manager
 }
 
-func NewAuthHandler(auth *services.AuthService) *AuthHandler {
-	return &AuthHandler{auth: auth}
+func NewAuthHandler(auth *services.AuthService, tokens *token.Manager) *AuthHandler {
+	return &AuthHandler{auth: auth, tokens: tokens}
 }
 
 type registerRequest struct {
@@ -66,5 +68,14 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 
-	response.Success(c, http.StatusOK, user)
+	jwt, err := h.tokens.Generate(user.ID, user.Role)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "could not generate token")
+		return
+	}
+
+	response.Success(c, http.StatusOK, gin.H{
+		"token": jwt,
+		"user":  user,
+	})
 }
