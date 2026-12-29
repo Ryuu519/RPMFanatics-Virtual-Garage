@@ -7,6 +7,7 @@ import (
 
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/database"
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/handlers"
+	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/middleware"
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/repositories"
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/services"
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/token"
@@ -44,6 +45,10 @@ func main() {
 	api := r.Group("/api")
 	api.POST("/auth/register", authHandler.Register)
 	api.POST("/auth/login", authHandler.Login)
+
+	protected := api.Group("")
+	protected.Use(middleware.AuthRequired(tokenManager))
+	protected.GET("/me", handlers.Me)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)
