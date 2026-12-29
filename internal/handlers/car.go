@@ -65,13 +65,18 @@ func (r carRequest) toInput() services.CarInput {
 }
 
 func (h *CarHandler) Create(c *gin.Context) {
+	userID, _, ok := currentUser(c)
+	if !ok {
+		return
+	}
+
 	var req carRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, "invalid input: "+err.Error())
 		return
 	}
 
-	car, err := h.cars.Create(c.GetUint("userID"), req.toInput())
+	car, err := h.cars.Create(userID, req.toInput())
 	if err != nil {
 		handleCarError(c, err)
 		return
@@ -101,13 +106,18 @@ func (h *CarHandler) Update(c *gin.Context) {
 		return
 	}
 
+	userID, role, ok := currentUser(c)
+	if !ok {
+		return
+	}
+
 	var req carRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, "invalid input: "+err.Error())
 		return
 	}
 
-	car, err := h.cars.Update(id, c.GetUint("userID"), c.GetString("role"), req.toInput())
+	car, err := h.cars.Update(id, userID, role, req.toInput())
 	if err != nil {
 		handleCarError(c, err)
 		return
@@ -122,7 +132,12 @@ func (h *CarHandler) Delete(c *gin.Context) {
 		return
 	}
 
-	if err := h.cars.Delete(id, c.GetUint("userID"), c.GetString("role")); err != nil {
+	userID, role, ok := currentUser(c)
+	if !ok {
+		return
+	}
+
+	if err := h.cars.Delete(id, userID, role); err != nil {
 		handleCarError(c, err)
 		return
 	}
