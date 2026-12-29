@@ -37,6 +37,10 @@ func main() {
 	authService := services.NewAuthService(userRepo)
 	authHandler := handlers.NewAuthHandler(authService, tokenManager)
 
+	carRepo := repositories.NewCarRepository(db)
+	carService := services.NewCarService(carRepo)
+	carHandler := handlers.NewCarHandler(carService)
+
 	r := gin.Default()
 
 	r.GET("/ping", handlers.Ping)
@@ -45,10 +49,16 @@ func main() {
 	api := r.Group("/api")
 	api.POST("/auth/register", authHandler.Register)
 	api.POST("/auth/login", authHandler.Login)
+	
+	api.GET("/cars/:id", carHandler.Get)
 
 	protected := api.Group("")
 	protected.Use(middleware.AuthRequired(tokenManager))
 	protected.GET("/me", handlers.Me)
+
+	protected.POST("/cars", carHandler.Create)
+	protected.PUT("/cars/:id", carHandler.Update)
+	protected.DELETE("/cars/:id", carHandler.Delete)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)

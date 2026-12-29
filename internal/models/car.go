@@ -2,6 +2,17 @@ package models
 
 import "time"
 
+var FuelTypes = []string{"petrol", "diesel", "electric", "hybrid", "lpg"}
+
+func IsValidFuelType(f string) bool {
+	for _, ft := range FuelTypes {
+		if ft == f {
+			return true
+		}
+	}
+	return false
+}
+
 type Car struct {
 	ID          uint      `gorm:"primaryKey" json:"id"`
 	UserID      uint      `gorm:"not null;index" json:"user_id"`

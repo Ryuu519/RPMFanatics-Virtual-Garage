@@ -11,8 +11,10 @@ import (
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/repositories"
 )
 
-var ErrUserExists = errors.New("username or email already in use")
-var ErrInvalidCredentials = errors.New("invalid email or password")
+var (
+	ErrUserExists         = errors.New("username or email already in use")
+	ErrInvalidCredentials = errors.New("invalid email or password")
+)
 
 type AuthService struct {
 	users *repositories.UserRepository
