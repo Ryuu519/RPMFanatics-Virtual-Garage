@@ -3,7 +3,6 @@ package handlers
 import (
 	"errors"
 	"net/http"
-	"strconv"
 
 	"github.com/gin-gonic/gin"
 
@@ -40,16 +39,6 @@ func handleCarError(c *gin.Context, err error) {
 	default:
 		response.Error(c, http.StatusInternalServerError, "internal server error")
 	}
-}
-
-func parseID(c *gin.Context) (uint, bool) {
-	idStr := c.Param("id")
-	id, err := strconv.ParseUint(idStr, 10, 32)
-	if err != nil {
-		response.Error(c, http.StatusBadRequest, "invalid id")
-		return 0, false
-	}
-	return uint(id), true
 }
 
 func (r carRequest) toInput() services.CarInput {
