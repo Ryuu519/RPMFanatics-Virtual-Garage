@@ -2,7 +2,7 @@ package models
 
 import "time"
 
-var FuelTypes = []string{"petrol", "diesel", "electric", "hybrid", "lpg"}
+var FuelTypes = []string{"petrol", "diesel", "electric", "hybrid", "lpg", "cng"}
 
 func IsValidFuelType(f string) bool {
 	for _, ft := range FuelTypes {
