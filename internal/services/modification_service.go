@@ -6,9 +6,10 @@ import (
 	"strings"
 	"time"
 
+	"gorm.io/gorm"
+
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/models"
 	"github.com/Ryuu519/RPMFanatics-Virtual-Garage/internal/repositories"
-	"gorm.io/gorm"
 )
 
 const MaxModificationPerCar = 50
@@ -48,7 +49,9 @@ func validateModification(in ModificationInput) (time.Time, error) {
 	if err != nil {
 		return time.Time{}, fmt.Errorf("%w: date must be in YYYY-MM-DD format", ErrValidation)
 	}
-	if date.After(time.Now()) {
+	now := time.Now()
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	if date.After(today) {
 		return time.Time{}, fmt.Errorf("%w: date cannot be in the future", ErrValidation)
 	}
 
