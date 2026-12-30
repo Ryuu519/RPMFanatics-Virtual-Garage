@@ -41,6 +41,10 @@ func main() {
 	carService := services.NewCarService(carRepo)
 	carHandler := handlers.NewCarHandler(carService)
 
+	modRepo := repositories.NewModificationRepository(db)
+	modService := services.NewModificationService(modRepo, carService)
+	modHandler := handlers.NewModificationHandler(modService)
+
 	r := gin.Default()
 
 	r.GET("/ping", handlers.Ping)
@@ -58,6 +62,10 @@ func main() {
 	protected.POST("/cars", carHandler.Create)
 	protected.PUT("/cars/:id", carHandler.Update)
 	protected.DELETE("/cars/:id", carHandler.Delete)
+
+	protected.POST("/cars/:id/modifications", modHandler.Create)
+	protected.PUT("/modifications/:id", modHandler.Update)
+	protected.DELETE("/modifications/:id", modHandler.Delete)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)
