@@ -1,5 +1,7 @@
 # RPMFanatics - Virtual Garage & Car Meet Platform
 
+![CI](https://github.com/Ryuu519/RPMFanatics-Virtual-Garage/actions/workflows/ci.yml/badge.svg)
+
 A web application built in **Go (Golang)** designed for automotive enthusiasts to showcase their vehicles, document modifications, and organize local car meets.
 
 ## Overview
