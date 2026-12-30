@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"gorm.io/gorm"
@@ -30,6 +31,7 @@ type ModificationInput struct {
 type ModificationService struct {
 	mods *repositories.ModificationRepository
 	cars *CarService
+	createMu sync.Mutex
 }
 
 func NewModificationService(mods *repositories.ModificationRepository, cars *CarService) *ModificationService {
@@ -87,6 +89,9 @@ func (s *ModificationService) Create(carID, userID uint, role string, in Modific
 	if err != nil {
 		return nil, err
 	}
+
+	s.createMu.Lock()
+	defer s.createMu.Unlock()
 
 	count, err := s.mods.CountByCarID(carID)
 	if err != nil {
