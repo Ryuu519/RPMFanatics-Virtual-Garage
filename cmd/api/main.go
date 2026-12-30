@@ -49,7 +49,6 @@ func main() {
 	api := r.Group("/api")
 	api.POST("/auth/register", authHandler.Register)
 	api.POST("/auth/login", authHandler.Login)
-	
 	api.GET("/cars/:id", carHandler.Get)
 
 	protected := api.Group("")
