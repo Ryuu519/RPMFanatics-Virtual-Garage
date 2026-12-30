@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"errors"
+	"log"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -37,6 +38,7 @@ func handleCarError(c *gin.Context, err error) {
 	case errors.Is(err, services.ErrCarNotFound):
 		response.Error(c, http.StatusNotFound, "car not found")
 	default:
+		log.Println("unexpected error: ", err)
 		response.Error(c, http.StatusInternalServerError, "internal server error")
 	}
 }

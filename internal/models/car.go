@@ -25,5 +25,5 @@ type Car struct {
 	Description string    `json:"description"`
 	CreatedAt   time.Time `json:"created_at"`
 
-	Modification []Modification `json:"modifications,omitempty"`
+	Modifications []Modification `json:"modifications,omitempty"`
 }
