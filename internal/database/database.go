@@ -17,6 +17,8 @@ func Connect(path string) (*gorm.DB, error) {
 		&models.Car{},
 		&models.Modification{},
 		&models.Follow{},
+		&models.Meet{},
+		&models.Registration{},
 	)
 	if err != nil {
 		return nil, err
