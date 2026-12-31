@@ -29,8 +29,8 @@ type ModificationInput struct {
 }
 
 type ModificationService struct {
-	mods *repositories.ModificationRepository
-	cars *CarService
+	mods     *repositories.ModificationRepository
+	cars     *CarService
 	createMu sync.Mutex
 }
 
