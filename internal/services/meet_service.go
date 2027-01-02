@@ -58,7 +58,7 @@ func validateMeet(in MeetInput, requireFuture bool) (time.Time, time.Time, error
 	var zero time.Time
 
 	if strings.TrimSpace(in.Title) == "" {
-		return zero, zero, fmt.Errorf("%w: tittle is required", ErrValidation)
+		return zero, zero, fmt.Errorf("%w: title is required", ErrValidation)
 	}
 	if strings.TrimSpace(in.City) == "" {
 		return zero, zero, fmt.Errorf("%w: city is required", ErrValidation)
