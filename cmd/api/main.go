@@ -50,6 +50,10 @@ func main() {
 	meetService := services.NewMeetService(meetRepo, regRepo, carService)
 	meetHandler := handlers.NewMeetHandler(meetService)
 
+	likeRepo := repositories.NewLikeRepository(db)
+	likeService := services.NewLikeService(likeRepo, carService)
+	likeHandler := handlers.NewLikeHandler(likeService)
+
 	r := gin.Default()
 
 	r.GET("/ping", handlers.Ping)
@@ -60,6 +64,7 @@ func main() {
 	api.POST("/auth/login", authHandler.Login)
 	api.GET("/cars/:id", carHandler.Get)
 	api.GET("/meets/:id", meetHandler.Get)
+	api.GET("/cars/:id/likes", likeHandler.Count)
 
 	protected := api.Group("")
 	protected.Use(middleware.AuthRequired(tokenManager))
@@ -81,6 +86,9 @@ func main() {
 	protected.GET("/meets/:id/registrations", meetHandler.ListRegistrations)
 	protected.PATCH("/registrations/:id/approve", meetHandler.Approve)
 	protected.PATCH("/registrations/:id/reject", meetHandler.Reject)
+
+	protected.POST("/cars/:id/like", likeHandler.Like)
+	protected.DELETE("/cars/:id/like", likeHandler.Unlike)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)
