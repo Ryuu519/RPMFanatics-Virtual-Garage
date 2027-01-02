@@ -45,6 +45,11 @@ func main() {
 	modService := services.NewModificationService(modRepo, carService)
 	modHandler := handlers.NewModificationHandler(modService)
 
+	meetRepo := repositories.NewMeetRepository(db)
+	regRepo := repositories.NewRegistrationRepository(db)
+	meetService := services.NewMeetService(meetRepo, regRepo, carService)
+	meetHandler := handlers.NewMeetHandler(meetService)
+
 	r := gin.Default()
 
 	r.GET("/ping", handlers.Ping)
@@ -54,6 +59,7 @@ func main() {
 	api.POST("/auth/register", authHandler.Register)
 	api.POST("/auth/login", authHandler.Login)
 	api.GET("/cars/:id", carHandler.Get)
+	api.GET("/meets/:id", meetHandler.Get)
 
 	protected := api.Group("")
 	protected.Use(middleware.AuthRequired(tokenManager))
@@ -66,6 +72,15 @@ func main() {
 	protected.POST("/cars/:id/modifications", modHandler.Create)
 	protected.PUT("/modifications/:id", modHandler.Update)
 	protected.DELETE("/modifications/:id", modHandler.Delete)
+
+	protected.POST("/meets", meetHandler.Create)
+	protected.PUT("/meets/:id", meetHandler.Update)
+	protected.DELETE("/meets/:id", meetHandler.Delete)
+	protected.POST("/meets/:id/register", meetHandler.Register)
+	protected.DELETE("/meets/:id/register", meetHandler.Withdraw)
+	protected.GET("/meets/:id/registrations", meetHandler.ListRegistrations)
+	protected.PATCH("/registrations/:id/approve", meetHandler.Approve)
+	protected.PATCH("/registrations/:id/reject", meetHandler.Reject)
 
 	if err := r.Run(":8080"); err != nil {
 		log.Fatal(err)
