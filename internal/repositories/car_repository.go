@@ -41,9 +41,9 @@ func (r *CarRepository) Delete(id uint) error {
 		if err := tx.Where("car_id = ?", id).Delete(&models.Registration{}).Error; err != nil {
 			return err
 		}
-		/*if err := tx.Where("car_id = ?", id).Delete(&models.Like{}).Error; err != nil {
+		if err := tx.Where("car_id = ?", id).Delete(&models.Like{}).Error; err != nil {
 			return err
-		}*/
+		}
 		return tx.Delete(&models.Car{}, id).Error
 	})
 }
