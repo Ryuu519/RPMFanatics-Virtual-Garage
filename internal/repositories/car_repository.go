@@ -38,6 +38,12 @@ func (r *CarRepository) Delete(id uint) error {
 		if err := tx.Where("car_id = ?", id).Delete(&models.Modification{}).Error; err != nil {
 			return err
 		} // if an error is faced, GORM does a rollback by default
+		if err := tx.Where("car_id = ?", id).Delete(&models.Registration{}).Error; err != nil {
+			return err
+		}
+		/*if err := tx.Where("car_id = ?", id).Delete(&models.Like{}).Error; err != nil {
+			return err
+		}*/
 		return tx.Delete(&models.Car{}, id).Error
 	})
 }
